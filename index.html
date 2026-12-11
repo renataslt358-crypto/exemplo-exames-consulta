@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Exames antes da consulta — exemplo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;color:#1f2d30;background:#e9eff0;height:100vh;display:flex;flex-direction:column}
+.faixa{background:#fff6d6;border-bottom:1px solid #e6d48f;padding:7px 18px;font-size:14px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 540px;min-height:0}
+.esq{padding:22px 26px;display:flex;flex-direction:column;min-height:0}
+h1{font-size:19px;margin:0 0 4px}.sub{color:#56686c;margin:0 0 12px}
+#evo{flex:1;width:100%;border:1px solid #b9c7ca;border-radius:8px;padding:14px;font:14px/1.5 Calibri,Carlito,"Segoe UI",sans-serif;resize:none;background:#fff}
+.painel{background:#fff;border-left:1px solid #c5d1d3;display:flex;flex-direction:column;min-height:0}
+.topo{background:#23747d;color:#fff;padding:13px 18px;font-size:17px;font-weight:600}
+.corpo{overflow:auto;padding:16px 18px;flex:1}
+label{font-weight:600;display:block;margin-bottom:6px}
+#lista{width:100%;height:150px;border:1px solid #b9c7ca;border-radius:8px;padding:10px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+button{font:600 14px inherit;font-family:inherit;border-radius:7px;border:1px solid #23747d;background:#fff;color:#1d636b;padding:7px 13px;cursor:pointer}
+button.p{background:#23747d;color:#fff}button:focus-visible{outline:3px solid #6ACCD9}
+.barra{display:flex;gap:10px;align-items:center;margin:10px 0 4px;flex-wrap:wrap}
+.res{color:#56686c;font-size:14px}
+.pac{border:1px solid #cbd6d8;border-radius:10px;margin-top:14px;overflow:hidden}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f1f6f7;padding:10px 13px}
+.cab b{display:block}.cab span{color:#56686c;font-size:13.5px}
+.alt{background:#fdeeee;border-left:4px solid #C11F2F;padding:8px 13px}.alt b{color:#a01825}
+.txt{padding:10px 13px;white-space:pre-wrap;font-size:14px}
+.falta{border-top:1px dashed #cbd6d8;padding:8px 13px;color:#56686c;font-size:14px}
+.conf{background:#fff6d6;border-left:4px solid #d2a514;padding:8px 13px}
+.esc{display:none}
+@media(max-width:900px){body{height:auto;min-height:100vh}main{display:flex;flex-direction:column}.painel{order:-1;border-left:0}.corpo{overflow:visible}.esq{padding:18px}#evo{min-height:320px;flex:none}}
+</style></head><body>
+<div class="faixa"><b>Tela de exemplo.</b> Pacientes e resultados inventados. Nada aqui está ligado ao Medcloud. Não cole dados de pacientes reais.</div>
+<main>
+<section class="esq"><h1>Evolução</h1><p class="sub">Copie um paciente no painel ao lado e cole aqui (Command+V ou Ctrl+V) para ver como fica.</p>
+<textarea id="evo" aria-label="Evolução">#HPMA
+VEM PARA RETORNO COM EXAMES
+
+#EXAME FISICO:
+PESO:   KG   ALTURA:   CM
+PA:    MMHG   FC    BPM
+
+#EXAMES:
+</textarea></section>
+<aside class="painel"><div class="topo">Exames antes da consulta</div><div class="corpo">
+<div id="entrada"><label for="lista">Cole a lista da secretária (horário, nome completo e nascimento)</label><textarea id="lista" spellcheck="false"></textarea></div>
+<div class="barra"><button class="p" id="buscar">Buscar exames</button><button id="nova" class="esc">Nova lista</button><span class="res" id="res" role="status"></span></div>
+<div id="saida"></div></div></aside></main>
+<script>
+const P=[
+{h:'14:00',n:'ANTONIO EXEMPLO PEREIRA',d:'12/03/1958',
+ alt:['MAPA: comportamento anormal da pressão nas 24 horas','Eco: aumento discreto do átrio esquerdo; hipertrofia concêntrica do VE'],
+ t:['ECG 03/12/2026: RITMO SINUSAL E FC 72 BPM. SEM ALTERAÇÕES SIGNIFICATIVAS NO SEGMENTO ST',
+'ECOTT 03/12/2026: AO 35 AE 42 DDVE 50 DSVE 32 SIV 12 PPVE 12 FEVE 65% (TEICHOLZ). CONCLUSÃO: AUMENTO DISCRETO DO ÁTRIO ESQUERDO; HIPERTROFIA CONCÊNTRICA DO VENTRÍCULO ESQUERDO',
+'TE 04/12/2026: MÁXIMO E SEM CRITÉRIOS DE ISQUEMIA. 8,2 MET. VO2 ESTIMADO 28,7. SEM ARRITMIAS',
+'MAPA 04/12/2026: 24H 146/88 VIGÍLIA 149/91 SONO 138/80. DESCENSO SISTÓLICO ATENUADO (7,4%). CONCLUSÃO: COMPORTAMENTO ANORMAL DA PRESSÃO ARTERIAL NAS 24 HORAS'],
+ f:'Não encontrado na Ecardio: Holter, Doppler de carótidas'},
+{h:'14:15',n:'BEATRIZ MODELO DA COSTA',d:'25/09/1971',alt:[],
+ t:['ECG 10/11/2026: RITMO SINUSAL E FC 68 BPM. DENTRO DOS LIMITES DA NORMALIDADE',
+'ECOTT 10/11/2026: AO 30 AE 34 DDVE 45 DSVE 28 SIV 8 PPVE 8 FEVE 68% (TEICHOLZ). CONCLUSÃO: DENTRO DOS LIMITES DA NORMALIDADE',
+'HOLTER 12/11/2026: RITMO SINUSAL; RARAS EXTRASSÍSTOLES SUPRAVENTRICULARES ISOLADAS; AUSÊNCIA DE PAUSAS'],
+ f:'Feito, sem laudo liberado: teste ergométrico 09/12/2026. Não encontrado na Ecardio: MAPA, Doppler de carótidas'},
+{h:'14:30',n:'CARLOS FICTICIO MOREIRA',d:'07/01/1949',
+ alt:['Doppler de carótidas: estenose inferior a 50% na carótida interna direita'],
+ t:['DCV 20/10/2026: PLACA ATEROSCLERÓTICA NO BULBO CAROTÍDEO DIREITO, ESTENOSE INFERIOR A 50% NA ARTÉRIA CARÓTIDA INTERNA DIREITA; VERTEBRAIS DENTRO DOS LIMITES NORMAIS'],
+ f:'Não encontrado na Ecardio: ECG, eco, ergométrico, MAPA, Holter'},
+{h:'14:45',n:'DANIELA TESTE ALMEIDA',d:'18/06/1980',nada:'Nenhum exame encontrado na Ecardio.'},
+{h:'15:00',n:'JOSE EXEMPLO DA SILVA',d:'',conf:'Há mais de uma pessoa com este nome, e a lista veio sem a data de nascimento. Nenhum exame foi mostrado. Inclua o nascimento na lista e busque de novo.'}];
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const lista=P.map(p=>[p.h,p.n,p.d].filter(Boolean).join('  ')).join('\n');$('#lista').value=lista;
+async function copia(t,b){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=el('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=ok?'Copiado ✓':'Não copiou';setTimeout(()=>b.textContent=o,1600)}
+function mostra(){const s=$('#saida');s.replaceChildren();for(const p of P){const c=el('div','pac'),k=el('div','cab'),i=el('div');
+ i.append(el('b','',p.h+'  '+p.n),el('span','',p.d?'Nascimento '+p.d:'Sem data de nascimento na lista'));k.append(i);
+ if(p.t){const b=el('button','p','Copiar');b.setAttribute('aria-label','Copiar exames de '+p.n);b.onclick=()=>copia(p.t.join('\n'),b);k.append(b)}c.append(k);
+ if(p.alt&&p.alt.length){const a=el('div','alt');a.append(el('b','','Alterados, segundo o laudo'));p.alt.forEach(x=>a.append(el('div','',x)));c.append(a)}
+ if(p.t)c.append(el('div','txt',p.t.join('\n')));if(p.f)c.append(el('div','falta',p.f));if(p.nada)c.append(el('div','falta',p.nada));if(p.conf)c.append(el('div','conf',p.conf));s.append(c)}
+ $('#entrada').classList.add('esc');$('#buscar').classList.add('esc');$('#nova').classList.remove('esc');$('#res').textContent='5 pacientes: 3 com exames, 1 sem exame, 1 a conferir'}
+$('#buscar').onclick=()=>{$('#buscar').disabled=true;$('#res').textContent='Buscando...';setTimeout(()=>{$('#buscar').disabled=false;mostra()},900)};
+$('#nova').onclick=()=>{$('#saida').replaceChildren();$('#entrada').classList.remove('esc');$('#buscar').classList.remove('esc');$('#nova').classList.add('esc');$('#res').textContent='';$('#lista').value=lista};
+</script></body></html>
